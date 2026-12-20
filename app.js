@@ -20,6 +20,7 @@
   const contador = $(".contador");
   const vacio = $("[data-vacio]");
   const termino = $("[data-termino]");
+  const vacioFiltro = $("[data-vacio-filtro]");
   const mas = $("[data-mas]");
   const seccion = document.getElementById("programas");
   const entradas = [document.getElementById("busqueda"), document.getElementById("busqueda-catalogo")];
@@ -27,16 +28,17 @@
   const normal = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const palabras = (t) => normal(t).split(/[^a-z0-9]+/).filter(Boolean);
   const raiz = (p) => (p.length > 3 && p.endsWith("s") ? p.slice(0, -1) : p);
-  const miles = new Intl.NumberFormat("es-ES", { useGrouping: "always" });
   const indice = herramientas.map((h) => ({
     h, campos: Object.entries(PESOS).map(([campo, peso]) => ({ peso, palabras: palabras(h[campo] || "") })),
   }));
   const destacados = (window.DESTACADOS || []).map((n) => herramientas.find((h) => h.nombre === n)).filter(Boolean);
   const esDestacado = (h) => (destacados.includes(h) ? 1 : 0);
 
-  // p: un programa concreto, cuando se entra con un enlace como ?p=localsend
-  let estado = { tema: DESTACADOS, q: "", p: null, visibles: POR_PAGINA };
+  // p: un programa concreto, cuando se entra con un enlace como ?p=localsend; so: un sistema (windows, mac…)
+  let estado = { tema: DESTACADOS, q: "", so: "", p: null, visibles: POR_PAGINA };
   const porId = (id) => herramientas.find((h) => h.id === id);
+  const SISTEMAS = (window.FICHA && window.FICHA.SISTEMAS) || {};
+  const filtrosSistema = $("[data-sistemas]");
 
   document.querySelectorAll("[data-fecha]").forEach((n) => (n.textContent = window.FECHA_ESTRELLAS || ""));
   document.querySelectorAll("[data-total]").forEach((n) => (n.textContent = String(herramientas.length)));
@@ -74,14 +76,16 @@
   const delEnlace = (h) => [h, ...herramientas.filter((x) => x.categoria === h.categoria && x !== h)
     .sort((a, b) => b.estrellas - a.estrellas)];
 
+  // Al filtrar por sistema solo quedan los que lo tienen comprobado; los que no tienen dato no se dan por buenos
+  const delSistema = (h) => !estado.so || (h.sistemas || []).includes(estado.so);
   const resultados = () => {
     const elegido = estado.p && porId(estado.p);
     if (elegido) return { lista: delEnlace(elegido), modo: "programa" };
     const conTema = estado.tema && estado.tema !== DESTACADOS;
-    const delTema = conTema ? indice.filter((e) => e.h.categoria === estado.tema) : indice;
+    const base = indice.filter((e) => delSistema(e.h) && (!conTema || e.h.categoria === estado.tema));
     const ts = terminos(estado.q);
-    if (ts.length) return { ...buscar(ts, delTema), modo: "busqueda" };
-    if (conTema) return { lista: delTema.map((e) => e.h).sort((a, b) => b.estrellas - a.estrellas), modo: "tema" };
+    if (ts.length) return { ...buscar(ts, base), modo: "busqueda" };
+    if (conTema || estado.so) return { lista: base.map((e) => e.h).sort((a, b) => b.estrellas - a.estrellas), modo: "tema" };
     return { lista: destacados, modo: "destacados" };
   };
 
@@ -89,38 +93,19 @@
     if (modo === "destacados") return `${lista.length} de ${herramientas.length} · busca o elige un tema`;
     if (modo === "programa") return `${lista[0].nombre} y ${lista.length - 1} más de ${lista[0].categoria}`;
     const cuantos = mostrados < lista.length ? `${mostrados} de ${lista.length}` : String(lista.length);
-    const tema = estado.tema && estado.tema !== DESTACADOS ? ` · ${estado.tema}` : "";
+    const tema = (estado.tema && estado.tema !== DESTACADOS ? ` · ${estado.tema}` : "") +
+      (estado.so ? ` · ${SISTEMAS[estado.so]}` : "");
     if (modo === "tema") return `${cuantos} programas${tema}`;
     const q = estado.q.trim();
     if (parecidos) return `Sin coincidencia exacta · ${cuantos} parecidos a «${q}»${tema}`;
     return `${cuantos} ${lista.length === 1 ? "programa" : "programas"} para «${q}»${tema}`;
   };
 
-  const ICONO_COMPARTIR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg>';
-
+  // La ficha es la misma que escribe paginas.mjs al publicar (ficha.js): todo el texto va escapado
+  const molde = document.createElement("template");
   const ficha = (h, elegida = false) => {
-    const a = document.createElement("article");
-    a.className = elegida ? "ficha ficha--elegida" : "ficha";
-    a.innerHTML = `
-      <p class="ficha__vez">En vez de <s></s></p>
-      <h3></h3>
-      <p class="ficha__hace"></p>
-      <div class="ficha__pie"><span></span><div class="ficha__acciones">
-        <button class="ficha__compartir" type="button">${ICONO_COMPARTIR}</button>
-        <a target="_blank" rel="noopener noreferrer">Ver en GitHub</a></div></div>`;
-    a.querySelector("s").textContent = h.enVezDe;
-    a.querySelector("h3").textContent = h.nombre;
-    a.querySelector(".ficha__hace").textContent = h.hace;
-    a.querySelector(".ficha__pie span").textContent = `${miles.format(h.estrellas)} estrellas`;
-    const enlace = a.querySelector(".ficha__pie a");
-    enlace.href = h.url;
-    enlace.setAttribute("aria-label", `Ver en GitHub: ${h.nombre}`);
-    const compartir = a.querySelector(".ficha__compartir");
-    Object.assign(compartir.dataset, { compartir: `/?p=${h.id}`, titulo: h.nombre,
-      texto: `${h.nombre}: ${h.hace}. Gratis y de código abierto, en vez de ${h.enVezDe}.` });
-    compartir.setAttribute("aria-label", `Compartir ${h.nombre}`);
-    compartir.title = "Compartir";
-    return a;
+    molde.innerHTML = window.FICHA.html(h, { elegida });
+    return molde.content.firstElementChild;
   };
 
   // Anuncios (se editan en anuncios.js): los propios van dentro del catálogo; AdSense, solo en la banda fija
@@ -215,35 +200,64 @@
     const quedan = r.lista.length - mostrados;
     rejilla.replaceChildren(...conAnuncios(r.lista.slice(0, mostrados).map((h, i) => ficha(h, r.modo === "programa" && i === 0))));
     contador.textContent = r.lista.length ? textoContador(r, mostrados) : "";
-    vacio.hidden = r.lista.length > 0;
+    // Sin resultados por culpa de un filtro: se ofrece quitarlo en vez de decir que no existe
+    const conFiltro = Boolean(estado.so) || Boolean(estado.tema && estado.tema !== DESTACADOS);
+    vacio.hidden = r.lista.length > 0 || conFiltro;
+    if (vacioFiltro) vacioFiltro.hidden = r.lista.length > 0 || !conFiltro;
     termino.textContent = estado.q.trim();
     mas.hidden = quedan <= 0;
     mas.textContent = `Ver ${Math.min(quedan, POR_PAGINA)} más`;
     filtros.querySelectorAll(".filtro").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tema === estado.tema)));
+    filtrosSistema?.querySelectorAll(".filtro").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.so === estado.so)));
+  };
+
+  // La dirección de la página siempre describe lo que se ve, para poder copiarla y mandarla:
+  // ?q=photoshop&tema=diseno-y-3d&so=windows. Se cambia sin crear historial y como mucho cada 400 ms
+  const aRuta = (t) => normal(t).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const temaDeRuta = (r) => temas.find((t) => aRuta(t) === r);
+  let relojDireccion = 0;
+  const guardarDireccion = () => {
+    clearTimeout(relojDireccion);
+    relojDireccion = setTimeout(() => {
+      const p = new URLSearchParams();
+      if (estado.p) p.set("p", estado.p);
+      if (estado.q.trim()) p.set("q", estado.q.trim());
+      if (estado.tema && estado.tema !== DESTACADOS) p.set("tema", aRuta(estado.tema));
+      if (estado.so) p.set("so", estado.so);
+      const busqueda = p.toString();
+      const nueva = `${location.pathname}${busqueda ? `?${busqueda}` : ""}${location.hash}`;
+      if (nueva !== `${location.pathname}${location.search}${location.hash}`) history.replaceState(history.state, "", nueva);
+    }, 400);
   };
 
   const actualizar = (cambios) => {
     estado = { ...estado, visibles: POR_PAGINA, p: null, ...cambios };
     pintar();
+    guardarDireccion();
   };
   const ponerTexto = (texto) => entradas.forEach((e) => { if (e.value !== texto) e.value = texto; });
+
+  // Sin tema elegido: la selección de la portada si no se busca nada ni se filtra por sistema; si no, todos los temas
+  const temaPorDefecto = (tema, q, so) => (tema && tema !== DESTACADOS ? tema : (q.trim() || so ? null : DESTACADOS));
 
   const escribir = (texto) => {
     const q = texto.slice(0, MAX_CONSULTA);
     ponerTexto(q);
-    const tema = q.trim() ? (estado.tema === DESTACADOS ? null : estado.tema) : (estado.tema || DESTACADOS);
-    actualizar({ q, tema });
+    actualizar({ q, tema: temaPorDefecto(estado.tema, q, estado.so) });
   };
 
   const elegirTema = (t) => {
     if (t === DESTACADOS) {
       ponerTexto("");
-      actualizar({ tema: DESTACADOS, q: "" });
+      actualizar({ tema: DESTACADOS, q: "", so: "" });
       return;
     }
     const otraVez = estado.tema === t;
-    actualizar({ tema: otraVez ? (estado.q.trim() ? null : DESTACADOS) : t });
+    actualizar({ tema: otraVez ? temaPorDefecto(null, estado.q, estado.so) : t });
   };
+
+  $("[data-quitar-filtros]")?.addEventListener("click", () =>
+    actualizar({ tema: temaPorDefecto(null, estado.q, ""), so: "" }));
 
   [DESTACADOS, ...temas].forEach((t) => {
     const b = document.createElement("button");
@@ -254,6 +268,24 @@
     b.addEventListener("click", () => elegirTema(t));
     filtros.append(b);
   });
+
+  // Sistemas: «Todos» y los que tienen al menos un programa comprobado
+  const elegirSistema = (so) => {
+    const nuevo = estado.so === so ? "" : so;
+    actualizar({ so: nuevo, tema: temaPorDefecto(estado.tema, estado.q, nuevo) });
+  };
+  if (filtrosSistema) {
+    const conDato = Object.keys(SISTEMAS).filter((so) => herramientas.some((h) => (h.sistemas || []).includes(so)));
+    [["", "Todos"], ...conDato.map((so) => [so, SISTEMAS[so]])].forEach(([so, nombre]) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "filtro";
+      b.textContent = nombre;
+      b.dataset.so = so;
+      b.addEventListener("click", () => elegirSistema(so));
+      filtrosSistema.append(b);
+    });
+  }
 
   mas.addEventListener("click", () => {
     const antes = estado.visibles;
@@ -277,23 +309,65 @@
 
   // Exportar a Markdown desde el visor de artifacts: el catálogo entero, no solo lo que se ve
   addEventListener("claude:export", (e) => e.detail.setRows(".rejilla", herramientas.map((x) => ({
-    Programa: x.nombre, "En vez de": x.enVezDe, "Qué hace": x.hace, Tema: x.categoria, Estrellas: x.estrellas, GitHub: x.url,
+    Programa: x.nombre, "En vez de": x.enVezDe, "Qué hace": x.hace, Tema: x.categoria, Estrellas: x.estrellas,
+    Sistemas: window.FICHA.sistemas(x).join(", "), "Web oficial": x.descargaOficial || x.web || "", GitHub: x.url,
   }))));
 
   ponerAdsense(anuncios.adsense);
 
-  // Un enlace como ?q=photoshop abre la web con esa búsqueda hecha y ?p=localsend con ese programa
-  // primero (útil para mandarlo por Instagram)
+  // Un enlace como ?q=photoshop abre la web con esa búsqueda hecha, ?p=localsend con ese programa primero
+  // (útil para mandarlo por Instagram) y ?tema=ia o ?so=mac con ese tema o sistema elegido. Se pueden juntar.
   const parametros = new URLSearchParams(location.search);
-  const inicial = parametros.get("q");
+  const inicial = (parametros.get("q") || "").slice(0, MAX_CONSULTA);
   const programa = porId(parametros.get("p") || "");
+  const temaInicial = temaDeRuta(parametros.get("tema") || "");
+  const soInicial = SISTEMAS[parametros.get("so")] ? parametros.get("so") : "";
   if (programa) {
-    actualizar({ p: programa.id, tema: null, q: "" });
+    estado = { ...estado, p: programa.id, tema: null, q: "" };
+    pintar();
     requestAnimationFrame(() => irAlCatalogo(false));
-  } else if (inicial && inicial.trim()) {
-    escribir(inicial);
+  } else if (inicial.trim() || temaInicial || soInicial) {
+    ponerTexto(inicial);
+    estado = { ...estado, q: inicial, so: soInicial, tema: temaPorDefecto(temaInicial, inicial, soInicial) };
+    pintar();
     requestAnimationFrame(() => irAlCatalogo(false));
   } else {
     pintar();
+  }
+
+  // La Bombona del taller parpadea de vez en cuando. Es un recorte de pocos KB con los ojos cerrados que se
+  // coloca justo encima de sus ojos, sea cual sea el tamaño de la pantalla, y se carga cuando ya ha cargado
+  // todo lo demás. Si el sistema pide menos movimiento, no se carga.
+  const parpadeo = $(".hero__parpadeo");
+  const fondo = $(".hero__imagen img");
+  const enMovil = matchMedia("(max-aspect-ratio: 4/5)");
+  const leerRecorte = (texto) => {
+    const [src, ...n] = (texto || "").split(" ");
+    const [x, y, w, h, ancho, alto] = n.map(Number);
+    return /^hero\/[\w-]+\.webp$/.test(src) && [x, y, w, h, ancho, alto].every((v) => v >= 0) ? { src, x, y, w, h, ancho, alto } : null;
+  };
+  const colocarParpadeo = () => {
+    const r = leerRecorte(enMovil.matches ? parpadeo.dataset.movil : parpadeo.dataset.escritorio);
+    if (!r) return;
+    // El fondo usa object-fit: cover; se calcula la misma escala y el mismo desplazamiento
+    const W = fondo.clientWidth;
+    const H = fondo.clientHeight;
+    const escala = Math.max(W / r.ancho, H / r.alto);
+    const [px, py] = getComputedStyle(fondo).objectPosition.split(" ").map((v) => parseFloat(v) / 100);
+    const dx = (W - r.ancho * escala) * (Number.isFinite(px) ? px : 0.5);
+    const dy = (H - r.alto * escala) * (Number.isFinite(py) ? py : 0.5);
+    Object.assign(parpadeo.style, { left: `${dx + r.x * escala}px`, top: `${dy + r.y * escala}px`,
+      width: `${r.w * escala}px`, height: `${r.h * escala}px` });
+    if (parpadeo.getAttribute("src") !== r.src) parpadeo.src = r.src;
+  };
+  if (parpadeo && fondo && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const empezar = () => {
+      colocarParpadeo();
+      parpadeo.hidden = false;
+      new ResizeObserver(colocarParpadeo).observe(fondo);
+      enMovil.addEventListener("change", colocarParpadeo);
+    };
+    if (document.readyState === "complete") empezar();
+    else addEventListener("load", empezar, { once: true });
   }
 })();

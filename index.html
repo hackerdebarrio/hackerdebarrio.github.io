@@ -45,8 +45,8 @@
     </a>
     <nav class="menu" aria-label="Principal">
       <a href="#programas">Programas</a>
+      <a href="#servicios">Servicios</a>
       <a href="#canal">Canal</a>
-      <a href="#automatiza">Automatizaciones</a>
       <a class="boton boton--quieto" href="https://www.instagram.com/hackerdebarrio/">Instagram</a>
     </nav>
   </header>
@@ -55,8 +55,13 @@
     <section class="hero" id="inicio">
       <picture class="hero__imagen">
         <source media="(max-aspect-ratio: 4/5)" srcset="hero/hero-movil.webp">
-        <img src="hero/hero-escritorio.webp" width="2560" height="1440" alt="La persiana de un taller de barrio a medio subir, de noche, con la luz encendida dentro y un banco de trabajo con herramientas y un portátil" fetchpriority="high">
+        <img src="hero/hero-escritorio.webp" width="2560" height="1440" alt="La persiana de un taller de barrio a medio subir, de noche. Dentro, con la luz encendida, la Bombona, una bombona de butano con ojos, junto a un banco de trabajo con herramientas y un portátil" fetchpriority="high">
       </picture>
+      <!-- Los ojos cerrados de la Bombona: un recorte diminuto que app.js coloca encima y hace parpadear.
+           Cada dato: imagen, x, y, ancho y alto del recorte, y ancho y alto de la imagen del hero -->
+      <img class="hero__parpadeo" alt="" aria-hidden="true" decoding="async" hidden
+        data-escritorio="hero/parpadeo-escritorio.webp 1449 1090 88 194 2560 1440"
+        data-movil="hero/parpadeo-movil.webp 411 1400 49 111 1080 1920">
       <div class="hero__contenido">
         <div class="hero__texto">
           <h1>Deja de pagar por programas que ya son gratis<span class="cursor" aria-hidden="true"></span></h1>
@@ -84,56 +89,60 @@
           <input id="busqueda-catalogo" type="search" autocomplete="off" placeholder="Buscar entre 272 programas">
         </form>
         <div class="filtros" role="group" aria-label="Elegir un tema"></div>
+        <div class="sistemas">
+          <span class="sistemas__etiqueta" id="etiqueta-sistemas">Funciona en</span>
+          <div class="filtros filtros--sistema" role="group" aria-labelledby="etiqueta-sistemas" data-sistemas></div>
+        </div>
       </div>
       <p class="contador mono" aria-live="polite">12 de 272 · busca o elige un tema</p>
       <div class="rejilla" data-rejilla>
         <article class="ficha">
           <p class="ficha__vez">En vez de <s>mandártelas por WhatsApp</s></p>
-          <h3>LocalSend</h3>
+          <h3><a class="ficha__nombre" href="/programas/localsend/">LocalSend</a></h3>
           <p class="ficha__hace">Pasa fotos del móvil al ordenador, sin cables</p>
-          <div class="ficha__pie"><span>104.923 estrellas</span><div class="ficha__acciones">
-            <button class="ficha__compartir" type="button" data-compartir="/?p=localsend" data-titulo="LocalSend" data-texto="LocalSend: Pasa fotos del móvil al ordenador, sin cables. Gratis y de código abierto, en vez de mandártelas por WhatsApp." aria-label="Compartir LocalSend" title="Compartir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg></button>
-            <a href="https://github.com/localsend/localsend" target="_blank" rel="noopener noreferrer" aria-label="Ver en GitHub: LocalSend">Ver en GitHub</a></div></div>
+          <div class="ficha__pie"><span>104.923 estrellas · Windows, Mac, Linux, Android</span>
+            <button class="ficha__compartir" type="button" data-compartir="/programas/localsend/" data-titulo="LocalSend" data-texto="LocalSend: Pasa fotos del móvil al ordenador, sin cables. Gratis y de código abierto, en vez de mandártelas por WhatsApp." aria-label="Compartir LocalSend" title="Compartir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg></button></div>
+          <div class="ficha__botones"><a class="ficha__boton ficha__boton--oficial" href="https://localsend.org/" target="_blank" rel="noopener noreferrer" aria-label="Web oficial de LocalSend">Web oficial<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="ficha__boton" href="https://github.com/localsend/localsend" target="_blank" rel="noopener noreferrer" aria-label="Ver LocalSend en GitHub">GitHub<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
         </article>
         <article class="ficha">
           <p class="ficha__vez">En vez de <s>subirlos a webs raras</s></p>
-          <h3>Stirling PDF</h3>
+          <h3><a class="ficha__nombre" href="/programas/stirling-pdf/">Stirling PDF</a></h3>
           <p class="ficha__hace">Une, firma y comprime PDFs en tu ordenador</p>
-          <div class="ficha__pie"><span>99.233 estrellas</span><div class="ficha__acciones">
-            <button class="ficha__compartir" type="button" data-compartir="/?p=stirling-pdf" data-titulo="Stirling PDF" data-texto="Stirling PDF: Une, firma y comprime PDFs en tu ordenador. Gratis y de código abierto, en vez de subirlos a webs raras." aria-label="Compartir Stirling PDF" title="Compartir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg></button>
-            <a href="https://github.com/Stirling-Tools/Stirling-PDF" target="_blank" rel="noopener noreferrer" aria-label="Ver en GitHub: Stirling PDF">Ver en GitHub</a></div></div>
+          <div class="ficha__pie"><span>99.233 estrellas · Windows, Mac, Linux, Servidor</span>
+            <button class="ficha__compartir" type="button" data-compartir="/programas/stirling-pdf/" data-titulo="Stirling PDF" data-texto="Stirling PDF: Une, firma y comprime PDFs en tu ordenador. Gratis y de código abierto, en vez de subirlos a webs raras." aria-label="Compartir Stirling PDF" title="Compartir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg></button></div>
+          <div class="ficha__botones"><a class="ficha__boton ficha__boton--oficial" href="https://stirling.com/" target="_blank" rel="noopener noreferrer" aria-label="Web oficial de Stirling PDF">Web oficial<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="ficha__boton" href="https://github.com/Stirling-Tools/Stirling-PDF" target="_blank" rel="noopener noreferrer" aria-label="Ver Stirling PDF en GitHub">GitHub<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
         </article>
         <article class="ficha">
           <p class="ficha__vez">En vez de <s>pagar Office cada año</s></p>
-          <h3>LibreOffice</h3>
+          <h3><a class="ficha__nombre" href="/programas/libreoffice/">LibreOffice</a></h3>
           <p class="ficha__hace">Como Word y Excel, y abre tus archivos de Office</p>
-          <div class="ficha__pie"><span>4.815 estrellas</span><div class="ficha__acciones">
-            <button class="ficha__compartir" type="button" data-compartir="/?p=libreoffice" data-titulo="LibreOffice" data-texto="LibreOffice: Como Word y Excel, y abre tus archivos de Office. Gratis y de código abierto, en vez de pagar Office cada año." aria-label="Compartir LibreOffice" title="Compartir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg></button>
-            <a href="https://github.com/LibreOffice/core" target="_blank" rel="noopener noreferrer" aria-label="Ver en GitHub: LibreOffice">Ver en GitHub</a></div></div>
+          <div class="ficha__pie"><span>4.815 estrellas · Windows, Mac, Linux</span>
+            <button class="ficha__compartir" type="button" data-compartir="/programas/libreoffice/" data-titulo="LibreOffice" data-texto="LibreOffice: Como Word y Excel, y abre tus archivos de Office. Gratis y de código abierto, en vez de pagar Office cada año." aria-label="Compartir LibreOffice" title="Compartir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg></button></div>
+          <div class="ficha__botones"><a class="ficha__boton ficha__boton--oficial" href="https://www.libreoffice.org/download/download-libreoffice/" target="_blank" rel="noopener noreferrer" aria-label="Descarga oficial de LibreOffice">Descarga oficial<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="ficha__boton" href="https://github.com/LibreOffice/core" target="_blank" rel="noopener noreferrer" aria-label="Ver LibreOffice en GitHub">GitHub<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
         </article>
         <article class="ficha">
           <p class="ficha__vez">En vez de <s>pagar más espacio en la nube</s></p>
-          <h3>Immich</h3>
+          <h3><a class="ficha__nombre" href="/programas/immich/">Immich</a></h3>
           <p class="ficha__hace">Tu propio Google Fotos, en tu casa</p>
-          <div class="ficha__pie"><span>122.295 estrellas</span><div class="ficha__acciones">
-            <button class="ficha__compartir" type="button" data-compartir="/?p=immich" data-titulo="Immich" data-texto="Immich: Tu propio Google Fotos, en tu casa. Gratis y de código abierto, en vez de pagar más espacio en la nube." aria-label="Compartir Immich" title="Compartir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg></button>
-            <a href="https://github.com/immich-app/immich" target="_blank" rel="noopener noreferrer" aria-label="Ver en GitHub: Immich">Ver en GitHub</a></div></div>
+          <div class="ficha__pie"><span>122.295 estrellas · Android, Servidor</span>
+            <button class="ficha__compartir" type="button" data-compartir="/programas/immich/" data-titulo="Immich" data-texto="Immich: Tu propio Google Fotos, en tu casa. Gratis y de código abierto, en vez de pagar más espacio en la nube." aria-label="Compartir Immich" title="Compartir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg></button></div>
+          <div class="ficha__botones"><a class="ficha__boton ficha__boton--oficial" href="https://immich.app/" target="_blank" rel="noopener noreferrer" aria-label="Web oficial de Immich">Web oficial<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="ficha__boton" href="https://github.com/immich-app/immich" target="_blank" rel="noopener noreferrer" aria-label="Ver Immich en GitHub">GitHub<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
         </article>
         <article class="ficha">
           <p class="ficha__vez">En vez de <s>pagar premium sin anuncios</s></p>
-          <h3>uBlock Origin</h3>
+          <h3><a class="ficha__nombre" href="/programas/ublock-origin/">uBlock Origin</a></h3>
           <p class="ficha__hace">Fuera anuncios de las webs · en Chrome, uBlock Origin Lite</p>
-          <div class="ficha__pie"><span>70.371 estrellas</span><div class="ficha__acciones">
-            <button class="ficha__compartir" type="button" data-compartir="/?p=ublock-origin" data-titulo="uBlock Origin" data-texto="uBlock Origin: Fuera anuncios de las webs · en Chrome, uBlock Origin Lite. Gratis y de código abierto, en vez de pagar premium sin anuncios." aria-label="Compartir uBlock Origin" title="Compartir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg></button>
-            <a href="https://github.com/gorhill/uBlock" target="_blank" rel="noopener noreferrer" aria-label="Ver en GitHub: uBlock Origin">Ver en GitHub</a></div></div>
+          <div class="ficha__pie"><span>70.371 estrellas · Navegador</span>
+            <button class="ficha__compartir" type="button" data-compartir="/programas/ublock-origin/" data-titulo="uBlock Origin" data-texto="uBlock Origin: Fuera anuncios de las webs · en Chrome, uBlock Origin Lite. Gratis y de código abierto, en vez de pagar premium sin anuncios." aria-label="Compartir uBlock Origin" title="Compartir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg></button></div>
+          <div class="ficha__botones"><a class="ficha__boton ficha__boton--oficial" href="https://github.com/gorhill/uBlock/releases/latest" target="_blank" rel="noopener noreferrer" aria-label="Descargar uBlock Origin: última versión en GitHub">Descargar<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="ficha__boton" href="https://github.com/gorhill/uBlock" target="_blank" rel="noopener noreferrer" aria-label="Ver uBlock Origin en GitHub">GitHub<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
         </article>
         <article class="ficha">
           <p class="ficha__vez">En vez de <s>pagar un gestor de contraseñas</s></p>
-          <h3>Bitwarden</h3>
+          <h3><a class="ficha__nombre" href="/programas/bitwarden/">Bitwarden</a></h3>
           <p class="ficha__hace">Tus contraseñas en el móvil y el ordenador a la vez</p>
-          <div class="ficha__pie"><span>14.471 estrellas</span><div class="ficha__acciones">
-            <button class="ficha__compartir" type="button" data-compartir="/?p=bitwarden" data-titulo="Bitwarden" data-texto="Bitwarden: Tus contraseñas en el móvil y el ordenador a la vez. Gratis y de código abierto, en vez de pagar un gestor de contraseñas." aria-label="Compartir Bitwarden" title="Compartir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg></button>
-            <a href="https://github.com/bitwarden/clients" target="_blank" rel="noopener noreferrer" aria-label="Ver en GitHub: Bitwarden">Ver en GitHub</a></div></div>
+          <div class="ficha__pie"><span>14.471 estrellas · Windows, Mac, Linux, Navegador</span>
+            <button class="ficha__compartir" type="button" data-compartir="/programas/bitwarden/" data-titulo="Bitwarden" data-texto="Bitwarden: Tus contraseñas en el móvil y el ordenador a la vez. Gratis y de código abierto, en vez de pagar un gestor de contraseñas." aria-label="Compartir Bitwarden" title="Compartir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg></button></div>
+          <div class="ficha__botones"><a class="ficha__boton ficha__boton--oficial" href="https://bitwarden.com/" target="_blank" rel="noopener noreferrer" aria-label="Web oficial de Bitwarden">Web oficial<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="ficha__boton" href="https://github.com/bitwarden/clients" target="_blank" rel="noopener noreferrer" aria-label="Ver Bitwarden en GitHub">GitHub<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
         </article>
         <aside class="anuncio anuncio--flyer" aria-label="Anuncio">
           <picture class="anuncio__foto"><source media="(max-width: 1143px)" srcset="/anuncio/reels-movil.webp"><img loading="lazy" decoding="async" width="2400" height="800" src="/anuncio/reels-ancho.webp" alt="Un móvil en un trípode reproduce un reel hecho en 3D y, detrás, un portátil con el montaje del vídeo"></picture>
@@ -147,54 +156,55 @@
         </aside>
         <article class="ficha">
           <p class="ficha__vez">En vez de <s>la ventanita de WinRAR</s></p>
-          <h3>7-Zip</h3>
+          <h3><a class="ficha__nombre" href="/programas/7-zip/">7-Zip</a></h3>
           <p class="ficha__hace">Abre cualquier zip o rar, sin avisos de pago</p>
-          <div class="ficha__pie"><span>4.846 estrellas</span><div class="ficha__acciones">
-            <button class="ficha__compartir" type="button" data-compartir="/?p=7-zip" data-titulo="7-Zip" data-texto="7-Zip: Abre cualquier zip o rar, sin avisos de pago. Gratis y de código abierto, en vez de la ventanita de WinRAR." aria-label="Compartir 7-Zip" title="Compartir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg></button>
-            <a href="https://github.com/ip7z/7zip" target="_blank" rel="noopener noreferrer" aria-label="Ver en GitHub: 7-Zip">Ver en GitHub</a></div></div>
+          <div class="ficha__pie"><span>4.846 estrellas · Windows, Mac, Linux</span>
+            <button class="ficha__compartir" type="button" data-compartir="/programas/7-zip/" data-titulo="7-Zip" data-texto="7-Zip: Abre cualquier zip o rar, sin avisos de pago. Gratis y de código abierto, en vez de la ventanita de WinRAR." aria-label="Compartir 7-Zip" title="Compartir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg></button></div>
+          <div class="ficha__botones"><a class="ficha__boton ficha__boton--oficial" href="https://github.com/ip7z/7zip/releases/latest" target="_blank" rel="noopener noreferrer" aria-label="Descargar 7-Zip: última versión en GitHub">Descargar<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="ficha__boton" href="https://github.com/ip7z/7zip" target="_blank" rel="noopener noreferrer" aria-label="Ver 7-Zip en GitHub">GitHub<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
         </article>
         <article class="ficha">
           <p class="ficha__vez">En vez de <s>pagar Photoshop cada mes</s></p>
-          <h3>Krita</h3>
+          <h3><a class="ficha__nombre" href="/programas/krita/">Krita</a></h3>
           <p class="ficha__hace">Dibuja y pinta con pinceles realistas</p>
-          <div class="ficha__pie"><span>10.995 estrellas</span><div class="ficha__acciones">
-            <button class="ficha__compartir" type="button" data-compartir="/?p=krita" data-titulo="Krita" data-texto="Krita: Dibuja y pinta con pinceles realistas. Gratis y de código abierto, en vez de pagar Photoshop cada mes." aria-label="Compartir Krita" title="Compartir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg></button>
-            <a href="https://github.com/KDE/krita" target="_blank" rel="noopener noreferrer" aria-label="Ver en GitHub: Krita">Ver en GitHub</a></div></div>
+          <div class="ficha__pie"><span>10.995 estrellas · Windows, Mac, Linux</span>
+            <button class="ficha__compartir" type="button" data-compartir="/programas/krita/" data-titulo="Krita" data-texto="Krita: Dibuja y pinta con pinceles realistas. Gratis y de código abierto, en vez de pagar Photoshop cada mes." aria-label="Compartir Krita" title="Compartir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg></button></div>
+          <div class="ficha__botones"><a class="ficha__boton ficha__boton--oficial" href="https://krita.org/en/download/" target="_blank" rel="noopener noreferrer" aria-label="Descarga oficial de Krita">Descarga oficial<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="ficha__boton" href="https://github.com/KDE/krita" target="_blank" rel="noopener noreferrer" aria-label="Ver Krita en GitHub">GitHub<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
         </article>
         <article class="ficha">
           <p class="ficha__vez">En vez de <s>pagar CCleaner Pro</s></p>
-          <h3>BleachBit</h3>
+          <h3><a class="ficha__nombre" href="/programas/bleachbit/">BleachBit</a></h3>
           <p class="ficha__hace">Borra temporales, cachés y rastros</p>
-          <div class="ficha__pie"><span>7.835 estrellas</span><div class="ficha__acciones">
-            <button class="ficha__compartir" type="button" data-compartir="/?p=bleachbit" data-titulo="BleachBit" data-texto="BleachBit: Borra temporales, cachés y rastros. Gratis y de código abierto, en vez de pagar CCleaner Pro." aria-label="Compartir BleachBit" title="Compartir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg></button>
-            <a href="https://github.com/bleachbit/bleachbit" target="_blank" rel="noopener noreferrer" aria-label="Ver en GitHub: BleachBit">Ver en GitHub</a></div></div>
+          <div class="ficha__pie"><span>7.835 estrellas · Windows, Linux</span>
+            <button class="ficha__compartir" type="button" data-compartir="/programas/bleachbit/" data-titulo="BleachBit" data-texto="BleachBit: Borra temporales, cachés y rastros. Gratis y de código abierto, en vez de pagar CCleaner Pro." aria-label="Compartir BleachBit" title="Compartir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg></button></div>
+          <div class="ficha__botones"><a class="ficha__boton ficha__boton--oficial" href="https://www.bleachbit.org/" target="_blank" rel="noopener noreferrer" aria-label="Web oficial de BleachBit">Web oficial<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="ficha__boton" href="https://github.com/bleachbit/bleachbit" target="_blank" rel="noopener noreferrer" aria-label="Ver BleachBit en GitHub">GitHub<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
         </article>
         <article class="ficha">
           <p class="ficha__vez">En vez de <s>apps de mejorar fotos de pago</s></p>
-          <h3>Upscayl</h3>
+          <h3><a class="ficha__nombre" href="/programas/upscayl/">Upscayl</a></h3>
           <p class="ficha__hace">Le das una foto pixelada y te la devuelve en alta resolución</p>
-          <div class="ficha__pie"><span>54.591 estrellas</span><div class="ficha__acciones">
-            <button class="ficha__compartir" type="button" data-compartir="/?p=upscayl" data-titulo="Upscayl" data-texto="Upscayl: Le das una foto pixelada y te la devuelve en alta resolución. Gratis y de código abierto, en vez de apps de mejorar fotos de pago." aria-label="Compartir Upscayl" title="Compartir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg></button>
-            <a href="https://github.com/upscayl/upscayl" target="_blank" rel="noopener noreferrer" aria-label="Ver en GitHub: Upscayl">Ver en GitHub</a></div></div>
+          <div class="ficha__pie"><span>54.591 estrellas · Windows, Mac, Linux</span>
+            <button class="ficha__compartir" type="button" data-compartir="/programas/upscayl/" data-titulo="Upscayl" data-texto="Upscayl: Le das una foto pixelada y te la devuelve en alta resolución. Gratis y de código abierto, en vez de apps de mejorar fotos de pago." aria-label="Compartir Upscayl" title="Compartir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg></button></div>
+          <div class="ficha__botones"><a class="ficha__boton ficha__boton--oficial" href="https://upscayl.org/" target="_blank" rel="noopener noreferrer" aria-label="Web oficial de Upscayl">Web oficial<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="ficha__boton" href="https://github.com/upscayl/upscayl" target="_blank" rel="noopener noreferrer" aria-label="Ver Upscayl en GitHub">GitHub<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
         </article>
         <article class="ficha">
           <p class="ficha__vez">En vez de <s>buscar programas raros para abrirlo</s></p>
-          <h3>VLC</h3>
+          <h3><a class="ficha__nombre" href="/programas/vlc/">VLC</a></h3>
           <p class="ficha__hace">Reproduce casi cualquier vídeo, sin códecs raros</p>
-          <div class="ficha__pie"><span>20.868 estrellas</span><div class="ficha__acciones">
-            <button class="ficha__compartir" type="button" data-compartir="/?p=vlc" data-titulo="VLC" data-texto="VLC: Reproduce casi cualquier vídeo, sin códecs raros. Gratis y de código abierto, en vez de buscar programas raros para abrirlo." aria-label="Compartir VLC" title="Compartir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg></button>
-            <a href="https://github.com/videolan/vlc" target="_blank" rel="noopener noreferrer" aria-label="Ver en GitHub: VLC">Ver en GitHub</a></div></div>
+          <div class="ficha__pie"><span>20.868 estrellas · Windows, Mac, Linux, Android, iPhone</span>
+            <button class="ficha__compartir" type="button" data-compartir="/programas/vlc/" data-titulo="VLC" data-texto="VLC: Reproduce casi cualquier vídeo, sin códecs raros. Gratis y de código abierto, en vez de buscar programas raros para abrirlo." aria-label="Compartir VLC" title="Compartir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg></button></div>
+          <div class="ficha__botones"><a class="ficha__boton ficha__boton--oficial" href="https://www.videolan.org/vlc/" target="_blank" rel="noopener noreferrer" aria-label="Descarga oficial de VLC">Descarga oficial<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="ficha__boton" href="https://github.com/videolan/vlc" target="_blank" rel="noopener noreferrer" aria-label="Ver VLC en GitHub">GitHub<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
         </article>
         <article class="ficha">
           <p class="ficha__vez">En vez de <s>pasar vídeos con un pendrive</s></p>
-          <h3>Jellyfin</h3>
+          <h3><a class="ficha__nombre" href="/programas/jellyfin/">Jellyfin</a></h3>
           <p class="ficha__hace">Tus películas y series guardadas, en la tele y el móvil</p>
-          <div class="ficha__pie"><span>60.705 estrellas</span><div class="ficha__acciones">
-            <button class="ficha__compartir" type="button" data-compartir="/?p=jellyfin" data-titulo="Jellyfin" data-texto="Jellyfin: Tus películas y series guardadas, en la tele y el móvil. Gratis y de código abierto, en vez de pasar vídeos con un pendrive." aria-label="Compartir Jellyfin" title="Compartir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg></button>
-            <a href="https://github.com/jellyfin/jellyfin" target="_blank" rel="noopener noreferrer" aria-label="Ver en GitHub: Jellyfin">Ver en GitHub</a></div></div>
+          <div class="ficha__pie"><span>60.705 estrellas · Android, iPhone, Servidor</span>
+            <button class="ficha__compartir" type="button" data-compartir="/programas/jellyfin/" data-titulo="Jellyfin" data-texto="Jellyfin: Tus películas y series guardadas, en la tele y el móvil. Gratis y de código abierto, en vez de pasar vídeos con un pendrive." aria-label="Compartir Jellyfin" title="Compartir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg></button></div>
+          <div class="ficha__botones"><a class="ficha__boton ficha__boton--oficial" href="https://jellyfin.org/downloads/" target="_blank" rel="noopener noreferrer" aria-label="Descarga oficial de Jellyfin">Descarga oficial<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="ficha__boton" href="https://github.com/jellyfin/jellyfin" target="_blank" rel="noopener noreferrer" aria-label="Ver Jellyfin en GitHub">GitHub<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
         </article>
       </div>
       <p class="vacio" data-vacio hidden>Todavía no tengo uno para «<span data-termino></span>». Escríbeme por <a href="https://ig.me/m/hackerdebarrio">Instagram</a> y lo busco.</p>
+      <p class="vacio" data-vacio-filtro hidden>Con este tema o sistema no sale ninguno. <button class="vacio__boton" type="button" data-quitar-filtros>Buscar en todos</button></p>
       <button class="boton boton--quieto mas" type="button" data-mas hidden>Ver más</button>
     </section>
 
@@ -217,10 +227,68 @@
       </ul>
     </nav>
 
+    <nav class="seccion temas" aria-labelledby="titulo-alternativas" data-alternativas>
+      <h2 id="titulo-alternativas">Alternativas gratis a lo que más se paga</h2>
+      <ul class="temas__lista">
+        <li><a href="/alternativas/office/">Microsoft Office <span>5</span></a></li>
+        <li><a href="/alternativas/chatgpt/">ChatGPT <span>5</span></a></li>
+        <li><a href="/alternativas/dropbox/">Dropbox <span>4</span></a></li>
+        <li><a href="/alternativas/notion/">Notion <span>4</span></a></li>
+        <li><a href="/alternativas/photoshop/">Photoshop <span>3</span></a></li>
+        <li><a href="/alternativas/snagit/">Snagit <span>3</span></a></li>
+        <li><a href="/alternativas/winrar/">WinRAR <span>3</span></a></li>
+        <li><a href="/alternativas/google-fotos/">Google Fotos <span>3</span></a></li>
+        <li><a href="/alternativas/icloud/">iCloud <span>3</span></a></li>
+        <li><a href="/alternativas/1password/">1Password <span>3</span></a></li>
+        <li><a href="/alternativas/slack/">Slack <span>3</span></a></li>
+        <li><a href="/alternativas/salesforce/">Salesforce <span>3</span></a></li>
+        <li><a href="/alternativas/zendesk/">Zendesk <span>3</span></a></li>
+        <li><a href="/alternativas/midjourney/">Midjourney <span>3</span></a></li>
+        <li><a href="/alternativas/postman/">Postman <span>3</span></a></li>
+        <li><a href="/alternativas/adobe-acrobat/">Adobe Acrobat <span>2</span></a></li>
+        <li><a href="/alternativas/lightroom/">Lightroom <span>2</span></a></li>
+        <li><a href="/alternativas/canva/">Canva <span>2</span></a></li>
+      </ul>
+      <p class="temas__mas"><a href="/alternativas/">Ver todos los programas de pago con alternativa</a></p>
+    </nav>
+
     <aside class="banda-anuncio" aria-label="Anuncio" data-banda-anuncio hidden>
       <p class="anuncio__etiqueta">Anuncio</p>
       <div class="banda-anuncio__hueco" data-hueco></div>
     </aside>
+
+    <section class="seccion servicios" id="servicios" aria-labelledby="titulo-servicios">
+      <div class="servicios__cabeza">
+        <p class="etiqueta">Trabajo a medida</p>
+        <h2 id="titulo-servicios">Vídeos, 3D y automatizaciones para tu negocio</h2>
+        <p class="servicios__entrada">Lo que ves en mis reels, hecho para tu marca. Me escribes por Instagram, me cuentas qué necesitas y te digo si puedo hacerlo, cuánto tardaría y cuánto costaría.</p>
+        <a class="boton boton--principal" href="https://ig.me/m/hackerdebarrio">Escríbeme por Instagram</a>
+      </div>
+      <figure class="demo">
+        <video controls playsinline preload="none" width="720" height="1280" poster="servicios/dame-5-segundos.webp" aria-describedby="demo-pie">
+          <source src="servicios/dame-5-segundos.mp4" type="video/mp4">
+          <track kind="captions" srclang="es" label="Español" src="servicios/dame-5-segundos.vtt" default>
+        </video>
+        <figcaption id="demo-pie"><strong>Dame 5 segundos.</strong> Cinco segundos de un café convertidos en un barrio en miniatura con Blender, con la Bombona dentro. El café es un clip de archivo de Mixkit.</figcaption>
+      </figure>
+      <ul class="servicios__lista">
+        <li>
+          <h3>Edición de reels</h3>
+          <p>Me pasas lo que grabaste y te lo devuelvo montado: cortes, rótulos, subtítulos y ritmo, listo para subir.</p>
+          <a href="https://ig.me/m/hackerdebarrio">Escríbeme REEL</a>
+        </li>
+        <li>
+          <h3>3D con Blender</h3>
+          <p>Escenas, personajes y productos en 3D, o tu propio vídeo mezclado con 3D, como el café de este ejemplo.</p>
+          <a href="https://ig.me/m/hackerdebarrio">Escríbeme LOCO</a>
+        </li>
+        <li>
+          <h3>Automatizaciones con IA</h3>
+          <p>Facturas, correos, citas y Excel que se hacen solos. Cuéntame qué tarea te quita más tiempo.</p>
+          <a href="https://ig.me/m/hackerdebarrio">Escríbeme TICKET</a>
+        </li>
+      </ul>
+    </section>
 
     <section class="seccion seccion--criterio" aria-labelledby="titulo-criterio">
       <h2 id="titulo-criterio">Cómo los elijo</h2>
@@ -240,20 +308,24 @@
       </article>
       <article class="bloque" id="automatiza">
         <p class="etiqueta">Para negocios</p>
-        <h2>¿Tu negocio pierde horas en tareas repetidas?</h2>
-        <p>Automatizo con IA facturas, correos, citas y Excel. Cuéntame cuál te quita más tiempo y te digo si se puede automatizar y cuánto costaría.</p>
-        <a class="boton boton--quieto" href="https://ig.me/m/hackerdebarrio">Escríbeme TICKET</a>
+        <h2>¿Necesitas vídeos o pierdes horas en tareas repetidas?</h2>
+        <p>Edito reels, hago 3D con Blender y automatizo con IA facturas, correos, citas y Excel. Cuéntame qué necesitas y te digo si se puede y cuánto costaría.</p>
+        <div class="bloque__acciones">
+          <a class="boton boton--principal" href="https://ig.me/m/hackerdebarrio">Escríbeme por Instagram</a>
+          <a class="boton boton--quieto" href="/#servicios">Ver servicios</a>
+        </div>
       </article>
     </section>
   </main>
 
   <footer class="pie">
     <p><strong>Hacker de Barrio</strong> · tecnología útil, sin humo</p>
-    <p class="tenue">Cada programa es de sus autores y cada marca, de su dueño. © 2026 · <a href="privacidad.html">Privacidad y cookies</a></p>
+    <p class="tenue"><a href="/alternativas/">Alternativas a programas de pago</a> · Cada programa es de sus autores y cada marca, de su dueño. © 2026 · <a href="privacidad.html">Privacidad y cookies</a></p>
   </footer>
 
   <script src="datos.js"></script>
   <script src="anuncios.js"></script>
+  <script src="ficha.js"></script>
   <script src="app.js"></script>
   <script src="compartir.js"></script>
 </body>
