@@ -34,7 +34,9 @@
   const destacados = (window.DESTACADOS || []).map((n) => herramientas.find((h) => h.nombre === n)).filter(Boolean);
   const esDestacado = (h) => (destacados.includes(h) ? 1 : 0);
 
-  let estado = { tema: DESTACADOS, q: "", visibles: POR_PAGINA };
+  // p: un programa concreto, cuando se entra con un enlace como ?p=localsend
+  let estado = { tema: DESTACADOS, q: "", p: null, visibles: POR_PAGINA };
+  const porId = (id) => herramientas.find((h) => h.id === id);
 
   document.querySelectorAll("[data-fecha]").forEach((n) => (n.textContent = window.FECHA_ESTRELLAS || ""));
   document.querySelectorAll("[data-total]").forEach((n) => (n.textContent = String(herramientas.length)));
@@ -68,7 +70,13 @@
     return { lista: elegidos.map((r) => r.h), parecidos: !completos.length && elegidos.length > 0 };
   };
 
+  // El programa del enlace primero y detrás los de su mismo tema, por si busca algo parecido
+  const delEnlace = (h) => [h, ...herramientas.filter((x) => x.categoria === h.categoria && x !== h)
+    .sort((a, b) => b.estrellas - a.estrellas)];
+
   const resultados = () => {
+    const elegido = estado.p && porId(estado.p);
+    if (elegido) return { lista: delEnlace(elegido), modo: "programa" };
     const conTema = estado.tema && estado.tema !== DESTACADOS;
     const delTema = conTema ? indice.filter((e) => e.h.categoria === estado.tema) : indice;
     const ts = terminos(estado.q);
@@ -79,6 +87,7 @@
 
   const textoContador = ({ lista, modo, parecidos }, mostrados) => {
     if (modo === "destacados") return `${lista.length} de ${herramientas.length} · busca o elige un tema`;
+    if (modo === "programa") return `${lista[0].nombre} y ${lista.length - 1} más de ${lista[0].categoria}`;
     const cuantos = mostrados < lista.length ? `${mostrados} de ${lista.length}` : String(lista.length);
     const tema = estado.tema && estado.tema !== DESTACADOS ? ` · ${estado.tema}` : "";
     if (modo === "tema") return `${cuantos} programas${tema}`;
@@ -87,21 +96,30 @@
     return `${cuantos} ${lista.length === 1 ? "programa" : "programas"} para «${q}»${tema}`;
   };
 
-  const ficha = (h) => {
+  const ICONO_COMPARTIR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg>';
+
+  const ficha = (h, elegida = false) => {
     const a = document.createElement("article");
-    a.className = "ficha";
+    a.className = elegida ? "ficha ficha--elegida" : "ficha";
     a.innerHTML = `
       <p class="ficha__vez">En vez de <s></s></p>
       <h3></h3>
       <p class="ficha__hace"></p>
-      <div class="ficha__pie"><span></span><a target="_blank" rel="noopener noreferrer">Ver en GitHub</a></div>`;
+      <div class="ficha__pie"><span></span><div class="ficha__acciones">
+        <button class="ficha__compartir" type="button">${ICONO_COMPARTIR}</button>
+        <a target="_blank" rel="noopener noreferrer">Ver en GitHub</a></div></div>`;
     a.querySelector("s").textContent = h.enVezDe;
     a.querySelector("h3").textContent = h.nombre;
     a.querySelector(".ficha__hace").textContent = h.hace;
     a.querySelector(".ficha__pie span").textContent = `${miles.format(h.estrellas)} estrellas`;
     const enlace = a.querySelector(".ficha__pie a");
     enlace.href = h.url;
-    enlace.setAttribute("aria-label", `Ver ${h.nombre} en GitHub`);
+    enlace.setAttribute("aria-label", `Ver en GitHub: ${h.nombre}`);
+    const compartir = a.querySelector(".ficha__compartir");
+    Object.assign(compartir.dataset, { compartir: `/?p=${h.id}`, titulo: h.nombre,
+      texto: `${h.nombre}: ${h.hace}. Gratis y de código abierto, en vez de ${h.enVezDe}.` });
+    compartir.setAttribute("aria-label", `Compartir ${h.nombre}`);
+    compartir.title = "Compartir";
     return a;
   };
 
@@ -195,7 +213,7 @@
     const r = resultados();
     const mostrados = Math.min(estado.visibles, r.lista.length);
     const quedan = r.lista.length - mostrados;
-    rejilla.replaceChildren(...conAnuncios(r.lista.slice(0, mostrados).map(ficha)));
+    rejilla.replaceChildren(...conAnuncios(r.lista.slice(0, mostrados).map((h, i) => ficha(h, r.modo === "programa" && i === 0))));
     contador.textContent = r.lista.length ? textoContador(r, mostrados) : "";
     vacio.hidden = r.lista.length > 0;
     termino.textContent = estado.q.trim();
@@ -205,7 +223,7 @@
   };
 
   const actualizar = (cambios) => {
-    estado = { ...estado, visibles: POR_PAGINA, ...cambios };
+    estado = { ...estado, visibles: POR_PAGINA, p: null, ...cambios };
     pintar();
   };
   const ponerTexto = (texto) => entradas.forEach((e) => { if (e.value !== texto) e.value = texto; });
@@ -264,9 +282,15 @@
 
   ponerAdsense(anuncios.adsense);
 
-  // Un enlace como ?q=photoshop abre la web con esa búsqueda hecha (útil para mandarlo por Instagram)
-  const inicial = new URLSearchParams(location.search).get("q");
-  if (inicial && inicial.trim()) {
+  // Un enlace como ?q=photoshop abre la web con esa búsqueda hecha y ?p=localsend con ese programa
+  // primero (útil para mandarlo por Instagram)
+  const parametros = new URLSearchParams(location.search);
+  const inicial = parametros.get("q");
+  const programa = porId(parametros.get("p") || "");
+  if (programa) {
+    actualizar({ p: programa.id, tema: null, q: "" });
+    requestAnimationFrame(() => irAlCatalogo(false));
+  } else if (inicial && inicial.trim()) {
     escribir(inicial);
     requestAnimationFrame(() => irAlCatalogo(false));
   } else {
