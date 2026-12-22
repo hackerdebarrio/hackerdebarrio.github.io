@@ -436,6 +436,36 @@ h2 { font-size: clamp(32px, 3.4vw, 48px); line-height: 1.08; letter-spacing: -0.
   .idea .boton { width: 100%; }
 }
 
+/* Franja que recomienda una guía dentro del catálogo, y la página de cada guía */
+.franja { padding-top: 56px; }
+.franja__tarjeta { display: grid; grid-template-columns: 90px minmax(0, 1fr) auto; gap: 24px; align-items: center; padding: 20px 24px; border: 1px solid var(--linea); border-radius: var(--radio-ficha); background: var(--superficie); text-decoration: none; transition: border-color 160ms var(--curva); }
+.franja__tarjeta:hover { border-color: rgba(255, 107, 26, 0.6); }
+.franja__tarjeta img { width: 90px; height: 120px; border-radius: 6px; }
+.franja__texto { display: flex; flex-direction: column; gap: 4px; color: var(--texto-2); }
+.franja__texto .etiqueta { margin: 0; }
+.franja__texto strong { font-weight: 500; font-size: 22px; line-height: 1.25; color: var(--cal); }
+.ficha-guia { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 64px; align-items: center; }
+.ficha-guia__portada { width: 320px; height: auto; border-radius: 12px; border: 1px solid var(--linea); }
+.ficha-guia__compra { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.ficha-guia__dentro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
+.ficha-guia__dentro > img { width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--linea); }
+.ficha-guia__dentro ul { list-style: none; margin: 24px 0 32px; padding: 0; }
+.ficha-guia__dentro li { padding: 14px 0; border-top: 1px solid var(--linea); }
+.ficha-guia__dentro h3 { font-size: 20px; }
+.ficha-guia__dentro p { margin: 8px 0 0; color: var(--texto-2); }
+.ficha-guia__otras { margin-top: 32px; }
+@media (max-width: 900px) {
+  .ficha-guia, .ficha-guia__dentro { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .ficha-guia__portada { width: 200px; }
+}
+@media (max-width: 600px) {
+  .franja__tarjeta { grid-template-columns: 72px minmax(0, 1fr); gap: 16px; padding: 16px; }
+  .franja__tarjeta img { width: 72px; height: 96px; align-self: start; }
+  .franja__texto strong { font-size: 19px; }
+  .franja__tarjeta .boton { grid-column: 1 / -1; }
+  .ficha-guia__compra .boton { flex: 1 1 100%; }
+}
+
 /* Calculadora de suscripciones: la lista a la izquierda y la cuenta fija a la derecha */
 .buscador__calculadora { display: inline-block; margin-top: 12px; font-size: 15px; color: var(--texto-2); text-underline-offset: 4px; text-decoration-color: var(--butano); }
 .buscador__calculadora:hover { color: var(--cal); }
