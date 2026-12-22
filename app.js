@@ -371,3 +371,13 @@
     else addEventListener("load", empezar, { once: true });
   }
 })();
+
+// El pendrive gira solo mientras se ve, y nunca si el sistema pide menos movimiento
+(() => {
+  const video = document.querySelector("[data-giro]");
+  if (!video || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  new IntersectionObserver(([entrada]) => {
+    if (entrada.isIntersecting) video.play().catch(() => {});
+    else video.pause();
+  }, { threshold: 0.25 }).observe(video);
+})();
