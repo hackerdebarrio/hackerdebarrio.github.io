@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Barrio Root: el juego de ciberseguridad de Hacker de Barrio</title>
+  <meta name="description" content="Empieza de becario y acaba llevando la tecnología de todo el barrio. Cuatro profesiones, un barrio que crece y un estafador al que pillar. Gratis y en el navegador.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#16181B">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/marca/icono-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/juego/juego.css?v=9374e36549">
+</head>
+<body>
+  <main id="inicio" hidden>
+    <div class="portada">
+      <p class="etiqueta"><a href="/">Hacker de Barrio</a> · El juego</p>
+      <h1>Barrio Root</h1>
+      <p class="entrada">Abres un taller con 500 € y una persiana. Elige a qué te dedicas, gánate a los vecinos y averigua quién está detrás de las estafas del barrio.</p>
+    </div>
+    <form id="nueva">
+      <fieldset><legend>¿A qué te dedicas?</legend><div id="carreras"></div></fieldset>
+      <div class="campos">
+        <label>Tu nombre<input name="nombre" maxlength="20" autocomplete="off" placeholder="Alex"></label>
+        <label>Tu barrio<input name="barrio" maxlength="28" autocomplete="off" placeholder="San Roque"></label>
+      </div>
+      <button class="boton principal ancho"><span>Abrir la persiana</span></button>
+      <p class="nota">Gratis y sin registro. La partida se guarda en tu navegador. <button type="button" class="enlace" data-ui="pegar">Tengo un código de partida</button></p>
+    </form>
+  </main>
+
+  <div id="juego" hidden>
+    <header id="marcador"></header>
+    <div id="mapa" aria-label="Mapa del barrio"><div class="lienzo"><img class="base" src="img/base.webp" width="1600" height="1200" alt=""><div id="capas"></div><div id="chinchetas"></div></div></div>
+    <main id="panel"></main>
+    <footer id="mando">
+      <button type="button" id="cerrar" class="boton"><span>Cerrar la jornada</span></button>
+      <nav id="pestanas" aria-label="Secciones del juego"></nav>
+    </footer>
+  </div>
+
+  <dialog id="ventana"></dialog>
+  <div id="tostada" popover="manual" role="status" aria-live="polite"></div>
+  <noscript>Este juego necesita JavaScript.</noscript>
+  <script src="/juego/juego.js?v=f00477fca3" defer></script>
+</body>
+</html>
