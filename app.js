@@ -372,12 +372,13 @@
   }
 })();
 
-// El pendrive gira solo mientras se ve, y nunca si el sistema pide menos movimiento
+// Los vídeos de la portada se mueven solo mientras se ven, y nunca si el sistema pide menos movimiento
 (() => {
-  const video = document.querySelector("[data-giro]");
-  if (!video || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-  new IntersectionObserver(([entrada]) => {
-    if (entrada.isIntersecting) video.play().catch(() => {});
-    else video.pause();
-  }, { threshold: 0.25 }).observe(video);
+  const videos = document.querySelectorAll("[data-giro]");
+  if (!videos.length || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  const vigia = new IntersectionObserver((entradas) => entradas.forEach(({ target, isIntersecting }) => {
+    if (isIntersecting) target.play().catch(() => {});
+    else target.pause();
+  }), { threshold: 0.25 });
+  videos.forEach((video) => vigia.observe(video));
 })();
