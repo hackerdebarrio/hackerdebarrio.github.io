@@ -7,7 +7,7 @@
 //   el número del bloque de anuncios. Ese anuncio va en una banda fija bajo el catálogo, nunca dentro de la
 //   búsqueda, para no recargarlo con cada letra que se escribe (Google no lo permite).
 window.ANUNCIOS = {
-  adsense: { cliente: "ca-pub-2062241775824823", banda: "" },
+  adsense: { cliente: "ca-pub-2062241775824823", banda: "4045088457" },
   propios: [
     {
       enVezDe: "pasarte horas editando",
