@@ -97,7 +97,7 @@ h1 { font-size: clamp(44px, 5vw, 72px); line-height: 1.04; letter-spacing: -0.02
 
 /* Secciones */
 .seccion { max-width: 1440px; margin: 0 auto; padding: 112px 32px 0; }
-.hero + .seccion { padding-top: 48px; }
+.hero + .seccion, .ultimo-reel + .seccion { padding-top: 48px; }
 .seccion__cabeza { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 48px; }
 h2 { font-size: clamp(32px, 3.4vw, 48px); line-height: 1.08; letter-spacing: -0.015em; }
 .seccion__cabeza .tenue { margin: 0; max-width: 460px; font-size: 15px; }
@@ -323,15 +323,16 @@ h2 { font-size: clamp(32px, 3.4vw, 48px); line-height: 1.08; letter-spacing: -0.
   .anuncio__foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12, 11, 10, 0.78) 0%, rgba(12, 11, 10, 0.5) 32%, rgba(12, 11, 10, 0) 46%); }
   .anuncio__cuerpo { position: relative; max-width: 480px; padding: 40px 48px; }
 }
-/* Hasta que Google no trae un anuncio, la banda no ocupa sitio ni enseña la etiqueta: ni sin anuncio ni con bloqueador queda un hueco */
+/* Google marca cada bloque: «filled» (anuncio), «unfill-optimized» (búsquedas patrocinadas) o «unfilled» (nada).
+   Hasta que trae algo, la banda no ocupa sitio ni enseña la etiqueta: ni sin anuncio ni con bloqueador queda un hueco */
 .banda-anuncio { max-width: 1440px; margin: 0 auto; padding: 0 32px; }
 .banda-anuncio ins { display: block; }
 .banda-anuncio .anuncio__etiqueta { display: none; margin-bottom: 8px; }
-.banda-anuncio:has(ins[data-ad-status="filled"]) { padding-top: 96px; }
-.banda-anuncio:has(ins[data-ad-status="filled"]) .anuncio__etiqueta { display: block; }
+.banda-anuncio:has(ins:is([data-ad-status="filled"], [data-ad-status="unfill-optimized"])) { padding-top: 96px; }
+.banda-anuncio:has(ins:is([data-ad-status="filled"], [data-ad-status="unfill-optimized"])) .anuncio__etiqueta { display: block; }
 .banda-anuncio:has(ins[data-ad-status="unfilled"]) { display: none; }
 .rejilla > .banda-anuncio { grid-column: 1 / -1; width: 100%; max-width: none; margin: 0; padding: 0; }
-.rejilla > .banda-anuncio:has(ins[data-ad-status="filled"]) { padding: 16px 0; }
+.rejilla > .banda-anuncio:has(ins:is([data-ad-status="filled"], [data-ad-status="unfill-optimized"])) { padding: 16px 0; }
 
 /* Página de privacidad */
 .legal { max-width: 760px; margin: 0 auto; padding: 160px 32px 0; }
