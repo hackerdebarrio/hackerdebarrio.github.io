@@ -108,7 +108,7 @@
     return molde.content.firstElementChild;
   };
 
-  // Anuncios (se editan en anuncios.js): los propios van dentro del catálogo; AdSense, solo en la banda fija
+  // Anuncios (se editan en anuncios.js): los propios van dentro del catálogo; los de AdSense los pone publicar.mjs
   const anuncios = window.ANUNCIOS || {};
   const propios = (anuncios.propios || []).filter((x) => /^https:\/\//.test(x.url || ""));
   const PRIMER_ANUNCIO = 6;
@@ -172,27 +172,6 @@
     const toca = pos >= 0 && pos % POR_PAGINA === 0 && i < fichas.length - 1;
     return toca ? [f, anuncioPropio(pos / POR_PAGINA)] : [f];
   }) : fichas);
-
-  const ponerAdsense = ({ cliente = "", banda = "" } = {}) => {
-    const hueco = document.querySelector("[data-banda-anuncio]");
-    if (!hueco || !/^ca-pub-\d{10,20}$/.test(cliente) || !/^\d{6,20}$/.test(banda)) return;
-    // publicar.mjs ya pone el código de AdSense en el <head> de la web publicada; aquí solo si falta
-    if (!document.querySelector('script[src*="adsbygoogle.js"]')) {
-      const guion = document.createElement("script");
-      guion.async = true;
-      guion.crossOrigin = "anonymous";
-      guion.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${cliente}`;
-      document.head.append(guion);
-    }
-    const ins = document.createElement("ins");
-    ins.className = "adsbygoogle";
-    ins.style.display = "block";
-    Object.entries({ "data-ad-client": cliente, "data-ad-slot": banda, "data-ad-format": "auto", "data-full-width-responsive": "true" })
-      .forEach(([clave, valor]) => ins.setAttribute(clave, valor));
-    hueco.querySelector("[data-hueco]").append(ins);
-    hueco.hidden = false;
-    (window.adsbygoogle = window.adsbygoogle || []).push({});
-  };
 
   const pintar = () => {
     const r = resultados();
@@ -313,7 +292,6 @@
     Sistemas: window.FICHA.sistemas(x).join(", "), "Web oficial": x.descargaOficial || x.web || "", GitHub: x.url,
   }))));
 
-  ponerAdsense(anuncios.adsense);
 
   // Un enlace como ?q=photoshop abre la web con esa búsqueda hecha, ?p=localsend con ese programa primero
   // (útil para mandarlo por Instagram) y ?tema=ia o ?so=mac con ese tema o sistema elegido. Se pueden juntar.

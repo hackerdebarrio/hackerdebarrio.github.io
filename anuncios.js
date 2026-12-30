@@ -4,8 +4,9 @@
 //   24 fichas, siempre con la etiqueta «Anuncio». Con «imagen» se pintan como flyer; sin ella, como ficha.
 //   Funcionan en cualquier sitio, también sin dominio.
 // · adsense: se rellena cuando Google apruebe la web. «cliente» es tu ID de editor (ca-pub-…) y «banda»
-//   el número del bloque de anuncios. Ese anuncio va en una banda fija bajo el catálogo, nunca dentro de la
-//   búsqueda, para no recargarlo con cada letra que se escribe (Google no lo permite).
+//   el número del bloque de anuncios. publicar.mjs lo pone donde las plantillas llevan <!-- anuncio -->:
+//   nunca en el catálogo de la portada, que se vuelve a pintar con cada letra que se busca (Google no permite
+//   recargar anuncios así), ni en las guías, el juego o la página de error.
 window.ANUNCIOS = {
   adsense: { cliente: "ca-pub-2062241775824823", banda: "4045088457" },
   propios: [
